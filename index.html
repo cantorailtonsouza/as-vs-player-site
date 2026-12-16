@@ -107,6 +107,18 @@ html:has(#visor[open]) { overflow:hidden; }
   #demonstracao .tela-titulo { padding:14px; gap:8px; }
   #demonstracao h2 { margin-bottom:22px; }
 }
+
+#mais-telas:not([hidden]) { display:block; margin:26px auto 0; cursor:pointer; }
+#outras-telas { margin-top:22px; }
+#outras-telas[hidden] { display:none; }
+.quadro { aspect-ratio:1833/1013; width:100%; container-type:size; display:grid; place-items:center; background:#0e0e0e; }
+.janela { position:relative; overflow:hidden; width:min(100cqw,calc(100cqh * var(--proporcao))); aspect-ratio:var(--proporcao); }
+#demonstracao .janela img,#visor .janela img { position:absolute; top:0; right:0; width:var(--largura); height:var(--altura); max-height:none; aspect-ratio:auto; }
+#visor .quadro { aspect-ratio:auto; height:min(54vw,calc(96dvh - 88px)); }
+#visor .quadro:has(.janela) { height:calc(96dvh - 88px); }
+#visor .quadro { grid-template:100% / 100%; }
+#visor .quadro>img { height:100%; min-height:0; min-width:0; }
+@media(max-width:460px){.visor-barra strong { font-size:13px; overflow-wrap:anywhere; }}
 </style><header><a class="brand" href="#inicio"><img src="assets/logo-as-vsplayer.png?v=7ab3ed6" width="800" height="544" alt="Logo AS VS Player"><small>v1.2.0</small></a><nav aria-label="Principal"><span class="menu-links"><a href="#demonstracao">Galeria</a><a href="#recursos">Recursos</a><a href="#teleprompter">Teleprompter</a><a href="#licencas">Licenças</a><a href="#manual">Manual</a><a href="#suporte">Suporte</a></span><a class="teste" href="#download">Teste grátis</a></nav></header><main>
 <section id="inicio" class="hero"><div><div class="eyebrow">TECNOLOGIA PROFISSIONAL PARA O PALCO</div><h1>AS VS Player: player de VS L/R.<br><span class="gold">Teleprompter integrado.</span></h1><p>Software para tocar VS e bases musicais ao vivo no Windows, com Click e VS em canais independentes. Controle letras, repertórios e teleprompter em uma única solução para cantores, duplas e bandas.</p><a class="btn" href="#download">Cadastrar e baixar o Player</a><a class="btn outline" href="#demonstracao">Conheça o Player</a><p><small>Windows x64 • 15 dias de avaliação gratuita • Sem compromisso</small></p></div><a class="captura-player" href="assets/modo-show.webp" target="_blank" rel="noopener" aria-label="Ampliar tela do Modo Show">
   <img src="assets/modo-show.webp" width="1833" height="1013" fetchpriority="high" alt="AS VS Player reproduzindo Última Saudade com medidores de Click e VS ativos">
@@ -118,10 +130,41 @@ html:has(#visor[open]) { overflow:hidden; }
   <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4m4-9v14m4-17v20m4-15v10m4-8v6"/></svg>Modo Show</strong>
   <img src="assets/modo-show.webp" width="1833" height="1013" loading="lazy" alt="Fila do Modo Show com blocos coloridos e indicação da próxima música">
   <span class="legenda"><small>Veja a próxima música e ajuste os volumes de Click e VS durante o show.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
-</a><a class="captura-player" href="assets/biblioteca.webp" target="_blank" rel="noopener" aria-label="Ampliar Biblioteca e repertórios">
-  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v11H3zM3 6V4h8l2 2h7"/></svg>Biblioteca e repertórios</strong>
+</a><a class="captura-player" href="assets/biblioteca.webp" target="_blank" rel="noopener" aria-label="Ampliar Biblioteca">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v11H3zM3 6V4h8l2 2h7"/></svg>Biblioteca</strong>
   <img src="assets/biblioteca.webp" width="1920" height="1020" loading="lazy" alt="Biblioteca do AS VS Player com lista de músicas, tons e volumes de Click e VS">
-  <span class="legenda"><small>Confira o tom de cada música e organize a sequência do repertório.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+  <span class="legenda"><small>Consulte os tons das músicas e escolha a faixa que deseja editar.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a>
+<a class="captura-player" href="assets/repertorio.webp" target="_blank" rel="noopener" aria-label="Ampliar Montagem do repertório">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>Montagem do repertório</strong>
+  <div class="quadro"><div class="janela" style="--proporcao:1.6359875904860393;--largura:100%;--altura:100%"><img src="assets/repertorio.webp" width="1582" height="967" loading="lazy" alt="Editor de projeto com a biblioteca à esquerda e as músicas do bloco à direita"></div></div>
+  <span class="legenda"><small>Arraste músicas da biblioteca para um bloco e defina a ordem do show.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a>
+<a class="captura-player" href="assets/blocos-coloridos.webp" target="_blank" rel="noopener" aria-label="Ampliar Blocos coloridos">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Blocos coloridos</strong>
+  <div class="quadro"><div class="janela" style="--proporcao:1.8823529411764706;--largura:100%;--altura:100%"><img src="assets/blocos-coloridos.webp" width="1920" height="1020" loading="lazy" alt="Fila do show dividida em blocos azuis, verdes, roxos e vermelhos"></div></div>
+  <span class="legenda"><small>Identifique cada parte do show pela cor e pule direto para o bloco desejado.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a></div>
+<button class="btn outline" id="mais-telas" type="button" aria-expanded="false" aria-controls="outras-telas" hidden>Ver mais 4 telas</button>
+<div class="grid" id="outras-telas"><a class="captura-player" href="assets/adicionar-musica.webp" target="_blank" rel="noopener" aria-label="Ampliar Cadastro de músicas">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3"/></svg>Cadastro de músicas</strong>
+  <div class="quadro"><div class="janela" style="--proporcao:1.1833333333333333;--largura:100%;--altura:102.05882352941175%"><img src="assets/adicionar-musica.webp" width="1207" height="1041" loading="lazy" alt="Cadastro de faixa com campos de artista, tom, BPM, áudio e letra"></div></div>
+  <span class="legenda"><small>Informe tom e BPM, escolha o áudio e defina os canais de Click e VS.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a>
+<a class="captura-player" href="assets/letra-sincronizada.webp" target="_blank" rel="noopener" aria-label="Ampliar Letra sincronizada">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 10h10M3 15h6M17 14v3l2 1M22 17a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg>Letra sincronizada</strong>
+  <div class="quadro"><div class="janela" style="--proporcao:1.1833333333333333;--largura:100%;--altura:102.05882352941175%"><img src="assets/letra-sincronizada.webp" width="1207" height="1041" loading="lazy" alt="Editor de sincronização com marcações de tempo por linha"></div></div>
+  <span class="legenda"><small>Ouça a faixa e marque o início de cada linha para o Teleprompter.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a>
+<a class="captura-player" href="assets/recado-ao-palco.webp" target="_blank" rel="noopener" aria-label="Ampliar Recado ao palco">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>Recado ao palco</strong>
+  <div class="quadro"><div class="janela" style="--proporcao:1.8823529411764706;--largura:100%;--altura:105.88235294117648%"><img src="assets/recado-ao-palco.webp" width="1920" height="1080" loading="lazy" alt="Janela para preparar um recado ao artista"></div></div>
+  <span class="legenda"><small>Prepare um aviso ou agradecimento para o artista ler após a música.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a>
+<a class="captura-player" href="assets/configuracoes-asio.webp" target="_blank" rel="noopener" aria-label="Ampliar Configurações de áudio">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6m4 0h6M4 17h10m4 0h2M10 4v6h4V4zM14 14v6h4v-6z"/></svg>Configurações de áudio</strong>
+  <div class="quadro"><div class="janela" style="--proporcao:0.9887892376681614;--largura:146.25850340136054%;--altura:100%"><img src="assets/configuracoes-asio.webp" width="1290" height="892" loading="lazy" alt="Painel ASIO com seleção do dispositivo e teste dos canais esquerdo e direito"></div></div>
+  <span class="legenda"><small>Escolha o driver ASIO e teste as saídas de Click e VS separadamente.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
 </a></div></section>
 <section id="recursos"><div class="eyebrow">DO ENSAIO AO PALCO</div><h2>Uma operação musical integrada.</h2><div class="grid"><article class="card"><h3 class="gold">VS L/R</h3><p>Reproduza arquivos WAV e MP3 preparados com clique no canal L e VS no canal R, com volumes independentes e suporte a ASIO e WASAPI.</p></article><article class="card"><h3 class="gold">Repertórios inteligentes</h3><p>Organize músicas em blocos, inclua falas e músicas sem VS, configure pausas e prepare a sequência do evento.</p></article><article class="card"><h3 class="gold">Modo Show</h3><p>Controle a fila, cronômetro, próxima música e mudanças de tom temporárias. Empacote projetos e áudios para viagem.</p></article></div></section>
 <section id="teleprompter"><div class="eyebrow">UM DOS NOSSOS DIFERENCIAIS</div><h2>O palco acompanha você.</h2><div class="grid"><div><p>Exiba letras sincronizadas, tom, próxima música e recados ao artista em uma segunda tela. Em músicas sem VS, controle a leitura manualmente.</p><p>O operador mantém o controle do Player enquanto o artista acompanha as informações necessárias à apresentação.</p></div></div></section>
@@ -173,22 +216,33 @@ html:has(#visor[open]) { overflow:hidden; }
     <button type="button" aria-label="Próxima imagem">→</button>
     <button type="button" aria-label="Fechar galeria" autofocus>×</button>
   </div>
-  <img alt="">
+  <div class="quadro"><img alt=""></div>
 </dialog>
 <script>
 (() => {
   const modal = document.getElementById('visor');
+  const extra = document.getElementById('outras-telas');
+  const toggle = document.getElementById('mais-telas');
+  extra.hidden = true;
+  toggle.hidden = false;
+  toggle.onclick = () => {
+    extra.hidden = !extra.hidden;
+    toggle.setAttribute('aria-expanded', String(!extra.hidden));
+    toggle.textContent = extra.hidden ? 'Ver mais 4 telas' : 'Mostrar menos';
+  };
   if (!modal.showModal) return;
   const slides = [...document.querySelectorAll('#demonstracao .captura-player')];
-  const photo = modal.querySelector('img');
+  const frame = modal.querySelector('.quadro');
   const title = modal.querySelector('strong');
   const [prev, next, close] = modal.querySelectorAll('button');
   let current = 0;
   function show(i) {
     current = (i + slides.length) % slides.length;
     const link = slides[current];
-    photo.src = link.href;
-    photo.alt = link.querySelector('img').alt;
+    const content = link.querySelector('.janela, img').cloneNode(true);
+    const photo = content.querySelector('img') || content;
+    photo.loading = 'eager';
+    frame.replaceChildren(content);
     title.textContent = link.querySelector('.tela-titulo').textContent;
   }
   document.querySelectorAll('.captura-player').forEach(link => {
