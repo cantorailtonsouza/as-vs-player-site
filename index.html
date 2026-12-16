@@ -192,6 +192,13 @@ footer {padding-bottom:92px}
 .palco-tp img+img {position:absolute;top:11.9%;left:12.8%;width:74.4%;transform-origin:50% 0;transform:perspective(410cqw) rotateX(22deg);border-radius:0.45cqw}
 .dupla .captura-player img {background:#080808}
 .dupla article:first-child .captura-player img {aspect-ratio:1672/941;object-fit:contain}
+#requisitos .grid {margin:22px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+#requisitos .card {color:#ddd}
+#requisitos .card h3 {margin-bottom:12px}
+#requisitos ul {margin:0}
+#requisitos li+li {margin-top:8px}
+.link-requisitos {margin-top:10px;font-size:15px}
+.link-requisitos a {color:#ddd;text-decoration:underline;text-underline-offset:4px}
 </style><header><a class="brand" href="#inicio"><img src="assets/logo-as-vsplayer.png?v=7ab3ed6" width="800" height="544" alt="Logo AS VS Player"><small>v1.2.0</small></a><nav aria-label="Principal"><button hidden id="abrir-menu" aria-expanded="false" aria-controls="atalhos">Menu ☰</button><span class="menu-links" id="atalhos"><a href="#demonstracao">Galeria</a><a href="#recursos">Recursos</a><a href="#teleprompter">Teleprompter</a><a href="#licencas">Licenças</a><a href="#manual">Manual</a><a href="#suporte">Suporte</a></span><a class="comprar-topo" href="#comprar">Comprar</a><a class="teste" href="#download">Teste grátis</a></nav></header><main>
 <section id="inicio" class="hero">
 <div><div class="eyebrow">AS VS PLAYER　/　WINDOWS X64</div>
@@ -199,7 +206,7 @@ footer {padding-bottom:92px}
 <p>VS, Click, repertórios e Teleprompter em um único programa. Organize a sequência antes do show e ajuste o tom e os volumes ao vivo.</p>
 <a class="btn" href="#download">Teste grátis por 15 dias</a><a class="btn outline" href="#demonstracao">Ver as telas</a>
 <p><small>Sem cobrança automática · 5 VS de brinde após o cadastro</small></p>
-<a href="#video" class="tour-link">▶　Assistir à demonstração · 24 s</a></div>
+<a href="#video" class="tour-link">▶　Assistir à demonstração · 24 s</a><div class="link-requisitos"><a href="#requisitos">Ver requisitos do computador ↓</a></div></div>
 <a class="captura-player stage" href="assets/modo-show.webp" target="_blank" rel="noopener" aria-label="Ampliar tela do Modo Show">
   <img src="assets/modo-show.webp" width="1833" height="1013" fetchpriority="high" alt="AS VS Player reproduzindo Última Saudade com medidores de Click e VS ativos">
   <span>AS VS Player em execução <small>Ampliar ⤢</small></span>
@@ -290,6 +297,7 @@ footer {padding-bottom:92px}
 <section id="download">
   <div class="offer-badge">15 dias grátis + 5 VS de brinde</div><h2>Cadastre-se para baixar o Player e os 5 VS grátis</h2>
   <p>Após o envio, o Google Formulários abrirá a confirmação com os links do instalador e dos 5 VS. Guarde os links se estiver no celular. Os campos com * são obrigatórios.</p>
+  <p><a href="#requisitos">Meu computador roda o AS VS Player?</a></p>
   <form class="card cadastro-player" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSek-vvhs2u-_hv4YBhfEJGUQLiAKd-J3CP8mMZi6-J2wjkIHg/formResponse">
     <div class="cadastro-campos">
       <label>Nome completo <span class="required-mark" aria-hidden="true">*</span><input id="cadastro-nome" name="entry.448019272" required autocomplete="name" maxlength="150" placeholder="Seu nome e sobrenome"></label>
@@ -320,10 +328,37 @@ footer {padding-bottom:92px}
 </script>
 </section>
 <section id="comprar"><h2>Compra com atendimento humano</h2><p>A compra será realizada pelo WhatsApp oficial. Após o atendimento, você poderá pagar via Pix ou link de cartão parcelado do Mercado Pago. A ativação é entregue manualmente para o computador autorizado.</p><p>Na compra da licença vitalícia, você ganha <strong>30 VS L/R atualizados de sertanejo e forró</strong> de brinde.</p><p class="notice">Licença vitalícia: R$ 149,90. Consulte as condições antes de efetuar pagamentos.</p><a class="btn" href="https://wa.me/5561993594339?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20licen%C3%A7a%20do%20AS%20VS%20Player." target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a></section>
-<section id="requisitos"><div class="eyebrow">ANTES DE INSTALAR</div><h2>O que você precisa</h2><div class="grid">
-<article class="card"><h3>Computador</h3>Windows de 64 bits para instalar o AS VS Player 1.2.0. O celular pode ser usado para fazer o cadastro.</article>
-<article class="card"><h3>Áudio</h3>Para separar Click e VS, use uma saída estéreo ou uma interface com duas saídas e arquivos WAV ou MP3 preparados em L/R. Compatível com ASIO e WASAPI.</article>
-<article class="card"><h3>Segunda tela</h3>Para o Teleprompter, conecte um monitor ou TV e escolha <strong>Estender</strong> no Windows. A segunda tela é opcional.</article></div></section>
+<section id="requisitos" aria-labelledby="titulo-requisitos">
+  <div class="eyebrow">ANTES DE INSTALAR</div>
+  <h2 id="titulo-requisitos">Qual computador usar <span class="gold">no show?</span></h2>
+  <p>O AS VS Player 1.2.0 requer um computador com Windows compatível com x64 (64 bits). Para um equipamento novo, recomendamos Windows 11 x64 atualizado. Pelo celular, você pode fazer o cadastro e guardar os links.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Para começar</h3>
+      <ul>
+        <li>Processador x64 com 4 núcleos.</li>
+        <li>8 GB de memória RAM.</li>
+        <li>SSD com 1 GB livre para instalar o programa, além do espaço para suas músicas e projetos.</li>
+      </ul>
+    </article>
+    <article class="card featured">
+      <h3 class="gold">Para shows ao vivo</h3>
+      <ul>
+        <li>Intel Core i5 ou AMD Ryzen 5 recente, ou equivalente.</li>
+        <li>16 GB de memória RAM e SSD.</li>
+        <li>Tela Full HD (1920 × 1080) e saída de vídeo para o Teleprompter.</li>
+      </ul>
+    </article>
+  </div>
+  <p><small>Processador, memória e espaço em disco são recomendações de uso. O desempenho depende do computador, dos drivers e dos outros programas abertos.</small></p>
+  <div class="grid">
+    <article class="card"><h3>Área útil da tela</h3>A janela principal precisa de pelo menos <strong>1280 × 720</strong> de área útil. A barra de tarefas e a escala do Windows reduzem o espaço disponível. Se algum botão ficar fora da tela, confira a resolução e a escala em Configurações → Sistema → Tela.</article>
+    <article class="card"><h3>Click e VS separados</h3>Use uma saída estéreo com cabo que separe os canais L/R ou uma interface de áudio com duas saídas. O Player aceita ASIO e WASAPI. Prepare os arquivos WAV ou MP3 com Click à esquerda e VS à direita.</article>
+    <article class="card"><h3>Teleprompter opcional</h3>Conecte uma TV ou um monitor por HDMI ou outra saída de vídeo compatível. Pressione <strong>Windows + P</strong>, escolha <strong>Estender</strong> e clique em <strong>Abrir TP</strong> no Player.</article>
+  </div>
+  <p class="notice"><strong>Antes de levar ao palco</strong>, ensaie com a interface de áudio e a TV que vai usar no show. Confira os dois canais, a mudança de tom e a passagem de uma música para outra.</p>
+  <a class="btn" href="#download">Testar no meu computador</a>
+</section>
 <section id="atualizacoes"><h2>Atualizações</h2><article class="card"><h3>AS VS Player 1.2.0</h3><p>Instalador disponível para Windows x64. <a href="#download">Baixar a versão 1.2.0</a>.</p></article></section>
 <section id="manual"><h2>Documentação oficial</h2><p>Manual do usuário 1.2.0: primeiro acesso, áudio, biblioteca, sincronização de letras, repertórios, operação do show, teleprompter e solução de problemas.</p><div class="grid"><div class="card"><h3>Manual online</h3><p>Consulte as instruções e imagens do programa pelo navegador.</p><a class="btn outline" href="AS-VS-Player-1.2.0-Manual-Online.html">Acessar manual online</a></div><div class="card"><h3>Manual em PDF</h3><p>Manual oficial da versão 1.2.0.</p><a class="btn" href="AS-VS-Player-1.2.0-Manual.pdf" download="AS-VS-Player-1.2.0-Manual.pdf">Baixar manual em PDF ↓</a></div></div></section>
 <section id="faq"><h2>Perguntas frequentes sobre o AS VS Player</h2>
