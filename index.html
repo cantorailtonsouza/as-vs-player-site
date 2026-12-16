@@ -139,10 +139,10 @@ header [hidden],#slides [hidden] {display:none!important}
 #teleprompter .dupla {display:grid;max-width:none;grid-template-columns:1fr 1fr;gap:32px}
 .dupla article {min-width:0}
 .dupla .captura-player span {padding:7px 14px}
-.monitor {border:5px solid #343437;border-radius:12px;background:black;aspect-ratio:1833/1013;display:flex;flex-direction:column;justify-content:space-between;padding:4%;font-size:clamp(10px,1vw,14px);color:#ffcc4d;margin-bottom:8px}
-.monitor>div {display:flex;justify-content:space-between}
-.leitura {text-align:center;flex-direction:column;color:#999;font-size:clamp(14px,1.6vw,22px)}
-.leitura strong {font-size:1.3em;color:white}
+
+
+
+
 #video {display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:32px}
 video {width:100%;background:#000;aspect-ratio:1200/676;border-radius:14px;border:1px solid #846323}
 .planos {border-spacing:0;width:100%;table-layout:fixed;background:#18191b;border-radius:14px;overflow:hidden}
@@ -170,7 +170,7 @@ footer {padding-bottom:92px}
  .hero {min-height:auto}
  .hero h1 {font-size:clamp(44px,10vw,68px)}
  .hero .stage {max-width:650px;width:100%;margin:auto}
- .leitura {font-size:clamp(14px,3.6vw,25px)}
+
 }
 @media(max-width:600px){
  header {gap:8px;font-size:14px}
@@ -187,6 +187,11 @@ footer {padding-bottom:92px}
 }
 @media(max-width:360px){header{font-size:13px;gap:6px}.brand img{max-height:35px}#abrir-menu,nav .teste{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.palco-tp {position:relative;container-type:inline-size;overflow:hidden}
+.palco-tp img+img {position:absolute;top:11.9%;left:12.8%;width:74.4%;transform-origin:50% 0;transform:perspective(410cqw) rotateX(22deg);border-radius:0.45cqw}
+.dupla .captura-player img {background:#080808}
+.dupla article:first-child .captura-player img {aspect-ratio:1672/941;object-fit:contain}
 </style><header><a class="brand" href="#inicio"><img src="assets/logo-as-vsplayer.png?v=7ab3ed6" width="800" height="544" alt="Logo AS VS Player"><small>v1.2.0</small></a><nav aria-label="Principal"><button hidden id="abrir-menu" aria-expanded="false" aria-controls="atalhos">Menu ☰</button><span class="menu-links" id="atalhos"><a href="#demonstracao">Galeria</a><a href="#recursos">Recursos</a><a href="#teleprompter">Teleprompter</a><a href="#licencas">Licenças</a><a href="#manual">Manual</a><a href="#suporte">Suporte</a></span><a class="comprar-topo" href="#comprar">Comprar</a><a class="teste" href="#download">Teste grátis</a></nav></header><main>
 <section id="inicio" class="hero">
 <div><div class="eyebrow">AS VS PLAYER　/　WINDOWS X64</div>
@@ -241,6 +246,11 @@ footer {padding-bottom:92px}
   <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6m4 0h6M4 17h10m4 0h2M10 4v6h4V4zM14 14v6h4v-6z"/></svg>Configurações de áudio</strong>
   <div class="quadro"><div class="janela" style="--proporcao:0.9887892376681614;--largura:146.25850340136054%;--altura:100%"><img src="assets/configuracoes-asio.webp" width="1290" height="892" loading="lazy" alt="Painel ASIO com seleção do dispositivo e teste dos canais esquerdo e direito"></div></div>
   <span class="legenda"><small>Escolha o driver ASIO e teste as saídas de Click e VS separadamente.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a>
+<a class="captura-player" href="assets/teleprompter.webp" target="_blank" rel="noopener" aria-label="Ampliar Teleprompter">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v14H2zM8 21h8M12 18v3M6 10h12M8 14h8"/></svg>Teleprompter</strong>
+  <img src="assets/teleprompter.webp" width="2048" height="1152" loading="lazy" alt="Teleprompter do AS VS Player com verso em dourado, próxima linha em branco, tom, BPM e próxima música">
+  <span class="legenda"><small>Leia a letra sincronizada e confira o tom, o BPM e a próxima música no monitor do palco.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
 </a></div>
 <div id="paginacao" hidden><button type="button" aria-label="Tela anterior">←</button><div id="miniaturas"></div><button type="button" aria-label="Próxima tela">→</button></div>
 <div id="posicao" aria-live="polite"></div>
@@ -257,9 +267,14 @@ footer {padding-bottom:92px}
 </a>
 <p>Controle a fila, o Click e o VS. Prepare um recado para o artista sem interromper a apresentação.</p></article>
 <article><h3>No monitor do artista</h3>
-<div class="monitor"><div><span>BLOCO 1</span><span>TOM　E</span></div><div class="leitura"><span>Verso anterior</span><strong>Linha atual em destaque</strong><span>Próxima linha da letra</span></div><div><span>A SEGUIR　•　BLOCO 2</span></div></div>
-<small>Ilustração da segunda tela</small>
-<p>Acompanhe a letra sincronizada, o tom e a próxima música. Se tocar sem VS, avance a letra manualmente.</p></article></div></section>
+<a class="captura-player" href="assets/teleprompter.webp" target="_blank" rel="noopener" aria-label="Ampliar captura original do Teleprompter">
+  <div class="palco-tp">
+    <img src="assets/teleprompter-palco.webp" width="1672" height="941" loading="lazy" alt="Simulação do Teleprompter em uma TV inclinada no chão do palco">
+    <img src="assets/teleprompter.webp" width="2048" height="1152" loading="lazy" alt="">
+  </div>
+  <span>Teleprompter <small>Ampliar tela original ⤢</small></span>
+</a>
+<p>Siga o verso em dourado e antecipe a próxima linha em branco. Confira o tom, o BPM e a próxima música. Se tocar sem VS, avance a letra manualmente.</p></article></div></section>
 <section id="video"><div><div class="eyebrow">DEMONSTRAÇÃO　/　24 S</div><h2>Do ensaio ao palco</h2><p>Veja como montar um repertório, sincronizar letras e preparar o áudio. Vídeo sem som com seis telas do programa.</p><a class="btn" href="#download">Experimentar no Windows</a></div>
 <video controls playsinline preload="none" poster="assets/compartilhar.jpg" aria-label="Demonstração visual do AS VS Player" src="assets/tour.mp4"></video></section>
 
