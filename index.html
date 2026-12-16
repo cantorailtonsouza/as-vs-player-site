@@ -62,34 +62,70 @@ html:has(#visor[open]) { overflow:hidden; }
   .brand { gap:6px; }
 }
 
-#demonstracao { background:radial-gradient(ellipse 65% 48% at 50% 42%,#f4bd3914,transparent); }
-#demonstracao h2 { margin:0 0 32px; text-align:center; font-size:clamp(32px,4vw,52px); letter-spacing:-.035em; }
-#demonstracao .captura-player { grid-template-rows:auto 1fr; border-color:#9c7833; background:linear-gradient(120deg,#232120,#191a1d 65%); box-shadow:0 12px 30px #0004; }
-#demonstracao .captura-player:is(:hover,:focus-visible) { border-color:#ffcb50; box-shadow:0 8px 30px #f4bd391a; }
-#demonstracao .legenda { display:grid; grid-template-columns:1fr auto; gap:6px 16px; padding:clamp(16px,1.6vw,24px); border-top:1px solid #ffffff18; }
-#demonstracao .legenda strong { font-size:clamp(20px,1.65vw,25px); line-height:1.2; }
+#inicio { border-bottom:0; }
+#demonstracao {
+  position:relative;
+  isolation:isolate;
+  scroll-margin-top:0;
+}
+#demonstracao::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 -5.55%;
+  background:
+    radial-gradient(ellipse at 50% 0%, #ffc34b24, transparent 52%),
+    radial-gradient(ellipse at 50% 100%, #e39b2014, transparent 60%),
+    repeating-linear-gradient(115deg,#ffffff03 0 1px,transparent 1px 16px),#08090b;
+  border-block:1px solid #66502a;
+}
+#demonstracao .eyebrow { display:flex; align-items:center; justify-content:center; gap:16px; }
+#demonstracao .eyebrow::before,#demonstracao .eyebrow::after {
+  content:""; height:1px; width:min(12vw,120px); background:linear-gradient(90deg,transparent,#f4bd39);
+}
+#demonstracao .eyebrow::after { transform:rotate(180deg); }
+#demonstracao h2 { margin:12px 0 32px; text-align:center; font-size:clamp(32px,4vw,52px); letter-spacing:-.035em; }
+#demonstracao .captura-player {
+  grid-template-rows:auto auto 1fr;
+  border-color:#977139;
+  background:#17181b;
+  box-shadow:0 12px 35px #0009,0 0 24px #ffbd3010;
+}
+#demonstracao .captura-player:is(:hover,:focus-visible) { border-color:#ffcb50; box-shadow:0 8px 32px #f4bd3933; }
+#demonstracao .tela-titulo {
+  display:flex; gap:12px; align-items:center; padding:16px 20px; color:#fff;
+  background:linear-gradient(110deg,#392d17,#191a1d 70%); border-bottom:1px solid #80602a;
+  font-size:clamp(20px,1.65vw,25px); line-height:1.2;
+}
+.tela-titulo svg { flex:none; color:#ffc341; }
+#demonstracao .legenda { display:grid; grid-template-columns:1fr auto; gap:12px 16px; padding:clamp(16px,1.6vw,24px); border-top:1px solid #ffffff18; }
 #demonstracao .legenda small { color:#d1d1d4; font-size:15px; font-weight:400; line-height:1.45; }
-#demonstracao .legenda b { grid-area:1/2/3/3; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 16px; border-radius:8px; background:#f4bd39; color:#111; font-size:15px; }
+#demonstracao .legenda b { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 16px; border-radius:8px; background:#f4bd39; color:#111; font-size:15px; }
 #demonstracao a:is(:hover,:focus-visible) b { background:#ffd465; }
 @media(max-width:560px) {
   #demonstracao .legenda { grid-template-columns:1fr; }
-  #demonstracao .legenda b { grid-area:auto; margin-top:8px; }
+  #demonstracao .tela-titulo { padding:14px; gap:8px; }
   #demonstracao h2 { margin-bottom:22px; }
 }
-</style><header><a class="brand" href="#inicio"><img src="assets/logo-as-vsplayer.png?v=7ab3ed6" width="800" height="544" alt="Logo AS VS Player"><small>v1.2.0</small></a><nav aria-label="Principal"><span class="menu-links"><a href="#recursos">Recursos</a><a href="#teleprompter">Teleprompter</a><a href="#licencas">Licenças</a><a href="#manual">Manual</a><a href="#suporte">Suporte</a></span><a class="teste" href="#download">Teste grátis</a></nav></header><main>
+</style><header><a class="brand" href="#inicio"><img src="assets/logo-as-vsplayer.png?v=7ab3ed6" width="800" height="544" alt="Logo AS VS Player"><small>v1.2.0</small></a><nav aria-label="Principal"><span class="menu-links"><a href="#demonstracao">Galeria</a><a href="#recursos">Recursos</a><a href="#teleprompter">Teleprompter</a><a href="#licencas">Licenças</a><a href="#manual">Manual</a><a href="#suporte">Suporte</a></span><a class="teste" href="#download">Teste grátis</a></nav></header><main>
 <section id="inicio" class="hero"><div><div class="eyebrow">TECNOLOGIA PROFISSIONAL PARA O PALCO</div><h1>AS VS Player: player de VS L/R.<br><span class="gold">Teleprompter integrado.</span></h1><p>Software para tocar VS e bases musicais ao vivo no Windows, com Click e VS em canais independentes. Controle letras, repertórios e teleprompter em uma única solução para cantores, duplas e bandas.</p><a class="btn" href="#download">Cadastrar e baixar o Player</a><a class="btn outline" href="#demonstracao">Conheça o Player</a><p><small>Windows x64 • 15 dias de avaliação gratuita • Sem compromisso</small></p></div><a class="captura-player" href="assets/modo-show.webp" target="_blank" rel="noopener" aria-label="Ampliar tela do Modo Show">
   <img src="assets/modo-show.webp" width="1833" height="1013" fetchpriority="high" alt="AS VS Player reproduzindo Última Saudade com medidores de Click e VS ativos">
   <span>AS VS Player em execução <small>Ampliar ⤢</small></span>
 </a></section>
+<section id="demonstracao" aria-labelledby="titulo-galeria">
+  <div class="eyebrow">TELAS DO PROGRAMA</div>
+  <h2 id="titulo-galeria">Conheça o AS VS Player <span class="gold">na prática</span></h2><div class="grid"><a class="captura-player" href="assets/modo-show.webp" target="_blank" rel="noopener" aria-label="Ampliar tela do Modo Show">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4m4-9v14m4-17v20m4-15v10m4-8v6"/></svg>Modo Show</strong>
+  <img src="assets/modo-show.webp" width="1833" height="1013" loading="lazy" alt="Fila do Modo Show com blocos coloridos e indicação da próxima música">
+  <span class="legenda"><small>Veja a próxima música e ajuste os volumes de Click e VS durante o show.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a><a class="captura-player" href="assets/biblioteca.webp" target="_blank" rel="noopener" aria-label="Ampliar Biblioteca e repertórios">
+  <strong class="tela-titulo"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v11H3zM3 6V4h8l2 2h7"/></svg>Biblioteca e repertórios</strong>
+  <img src="assets/biblioteca.webp" width="1920" height="1020" loading="lazy" alt="Biblioteca do AS VS Player com lista de músicas, tons e volumes de Click e VS">
+  <span class="legenda"><small>Confira o tom de cada música e organize a sequência do repertório.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
+</a></div></section>
 <section id="recursos"><div class="eyebrow">DO ENSAIO AO PALCO</div><h2>Uma operação musical integrada.</h2><div class="grid"><article class="card"><h3 class="gold">VS L/R</h3><p>Reproduza arquivos WAV e MP3 preparados com clique no canal L e VS no canal R, com volumes independentes e suporte a ASIO e WASAPI.</p></article><article class="card"><h3 class="gold">Repertórios inteligentes</h3><p>Organize músicas em blocos, inclua falas e músicas sem VS, configure pausas e prepare a sequência do evento.</p></article><article class="card"><h3 class="gold">Modo Show</h3><p>Controle a fila, cronômetro, próxima música e mudanças de tom temporárias. Empacote projetos e áudios para viagem.</p></article></div></section>
 <section id="teleprompter"><div class="eyebrow">UM DOS NOSSOS DIFERENCIAIS</div><h2>O palco acompanha você.</h2><div class="grid"><div><p>Exiba letras sincronizadas, tom, próxima música e recados ao artista em uma segunda tela. Em músicas sem VS, controle a leitura manualmente.</p><p>O operador mantém o controle do Player enquanto o artista acompanha as informações necessárias à apresentação.</p></div></div></section>
-<section id="demonstracao"><h2>Conheça o AS VS Player <span class="gold">na prática</span></h2><div class="grid"><a class="captura-player" href="assets/modo-show.webp" target="_blank" rel="noopener" aria-label="Ampliar tela do Modo Show">
-  <img src="assets/modo-show.webp" width="1833" height="1013" loading="lazy" alt="Fila do Modo Show com blocos coloridos e indicação da próxima música">
-  <span class="legenda"><strong>Modo Show</strong><small>Veja a próxima música e ajuste os volumes de Click e VS durante o show.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
-</a><a class="captura-player" href="assets/biblioteca.webp" target="_blank" rel="noopener" aria-label="Ampliar Biblioteca e repertórios">
-  <img src="assets/biblioteca.webp" width="1920" height="1020" loading="lazy" alt="Biblioteca do AS VS Player com lista de músicas, tons e volumes de Click e VS">
-  <span class="legenda"><strong>Biblioteca e repertórios</strong><small>Confira o tom de cada música e organize a sequência do repertório.</small><b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Ampliar</b></span>
-</a></div></section>
+
 <section id="licencas"><div class="eyebrow">ESCOLHA SUA LICENÇA</div><h2>Seu show, do seu jeito.</h2><div class="grid"><article class="card"><h3>Avaliação gratuita</h3><h2 class="gold">R$ 0,00</h2><p>15 dias grátis.</p><ul><li>Player de VS L/R</li><li>Teleprompter integrado</li><li>Repertórios e Modo Show</li><li>5 VS grátis após cadastro</li></ul><a class="btn outline" href="#download">Cadastrar e baixar</a></article><article class="card featured"><h3 class="gold">Licença vitalícia</h3><h2 class="gold">R$ 149,90</h2><p>Pagamento único, sem mensalidade.</p><ul><li>Player de VS L/R</li><li>Teleprompter integrado</li><li>Repertórios e Modo Show</li><li>Licença sem vencimento programado</li><li>30 VS L/R atualizados de sertanejo e forró de brinde na compra</li></ul><a class="btn" href="#comprar">Comprar licença</a></article></div><p class="notice">A versão de lançamento oferece 15 dias de avaliação gratuita a partir do primeiro uso.</p></section>
 <section id="download">
   <div class="offer-badge">15 dias grátis + 5 VS de brinde</div><h2>Cadastre-se para baixar o Player e os 5 VS grátis</h2>
@@ -153,7 +189,7 @@ html:has(#visor[open]) { overflow:hidden; }
     const link = slides[current];
     photo.src = link.href;
     photo.alt = link.querySelector('img').alt;
-    title.textContent = link.querySelector('.legenda strong').textContent;
+    title.textContent = link.querySelector('.tela-titulo').textContent;
   }
   document.querySelectorAll('.captura-player').forEach(link => {
     const i = slides.findIndex(slide => slide.href === link.href);
